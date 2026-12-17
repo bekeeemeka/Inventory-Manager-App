@@ -74,17 +74,10 @@ a { color: var(--primary); }
   letter-spacing: -0.01em;
 }
 
-.topbar .brand::before {
-  content: "📦";
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
+.topbar .brand .brand-icon {
   height: 34px;
-  border-radius: 10px;
-  background: var(--gradient);
-  font-size: 1rem;
-  box-shadow: var(--shadow-md);
+  width: auto;
+  flex-shrink: 0;
 }
 
 .topbar .brand span {
@@ -372,11 +365,11 @@ input:focus, select:focus, textarea:focus {
   color: var(--text);
   letter-spacing: -0.02em;
 }
-.auth-card h1::before {
-  content: "📦";
+.auth-card .brand-icon-hero {
   display: block;
-  font-size: 1.8rem;
-  margin: 0 auto 10px;
+  height: 48px;
+  width: auto;
+  margin: 0 auto 12px;
 }
 
 .auth-card .subtitle { text-align: center; color: var(--text-muted); font-size: 0.86rem; margin-bottom: 24px; }

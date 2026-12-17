@@ -427,19 +427,44 @@ input:focus, select:focus, textarea:focus {
 }
 
 /* ---------- School branding ---------- */
-.school-logo-plain {
-  display: block;
-  height: 110px;
-  width: auto;
-  margin: 22px auto 0;
+.school-logo-panel {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #1e1b4b 0%, #312e81 100%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
+
+.school-logo-panel img { height: 54px; width: auto; flex-shrink: 0; }
+
+.school-logo-panel .school-caption {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #c7d2fe;
+}
+
+.school-logo-panel .school-caption strong { display: block; color: #fff; font-size: 0.78rem; font-weight: 700; }
 
 .school-footer {
   margin-top: 40px;
   padding-top: 18px;
   border-top: 1px solid var(--border);
   display: flex;
-  justify-content: center;
+  align-items: center;
+  gap: 12px;
 }
 
-.school-footer .school-logo-plain { margin: 0; height: 64px; }
+.school-footer .school-badge {
+  background: linear-gradient(160deg, #1e1b4b 0%, #312e81 100%);
+  border-radius: 9px;
+  padding: 6px 10px;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.school-footer .school-badge img { height: 30px; width: auto; display: block; }
+
+.school-footer .school-caption { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+.school-footer .school-caption strong { display: block; color: var(--text); font-weight: 700; margin-bottom: 1px; }

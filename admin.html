@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Inventory Manager — Admin</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Campus Inventory Manager <span>admin panel</span></div>
+  <div class="user-info">
+    <span id="welcomeText"></span>
+    <button class="btn btn-secondary btn-sm" onclick="logout()">Log Out</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="page-header">
+    <div>
+      <h1>Admin Dashboard</h1>
+      <p>Manage inventory, users, and checkout requests.</p>
+    </div>
+  </div>
+
+  <div id="statGrid" class="stat-grid"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('items', event)">Items</button>
+    <button class="tab-btn" onclick="showTab('catalog', event)">Categories &amp; Locations</button>
+    <button class="tab-btn" onclick="showTab('requests', event)">Requests</button>
+    <button class="tab-btn" onclick="showTab('users', event)">Users</button>
+  </div>
+
+  <!-- Items tab -->
+  <div id="tab-items" class="tab-panel active">
+    <div class="toolbar">
+      <button class="btn" onclick="openItemModal()">+ Add Item</button>
+    </div>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Category</th><th>Location</th><th>Quantity</th><th>Status</th><th></th></tr></thead>
+        <tbody id="itemsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Categories & Locations tab -->
+  <div id="tab-catalog" class="tab-panel">
+    <div class="form-grid">
+      <div class="card">
+        <h3 class="mt-0">Categories</h3>
+        <div class="toolbar">
+          <input type="text" id="newCategoryName" placeholder="New category name">
+          <button class="btn btn-sm" onclick="addCategory()">Add</button>
+        </div>
+        <table><tbody id="categoriesBody"></tbody></table>
+      </div>
+      <div class="card">
+        <h3 class="mt-0">Locations</h3>
+        <div class="toolbar">
+          <input type="text" id="newLocationName" placeholder="New location name">
+          <button class="btn btn-sm" onclick="addLocation()">Add</button>
+        </div>
+        <table><tbody id="locationsBody"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Requests tab -->
+  <div id="tab-requests" class="tab-panel">
+    <h3>Pending Approvals</h3>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>Requested By</th><th>Item</th><th>Qty</th><th>Date</th><th>Note</th><th></th></tr></thead>
+        <tbody id="pendingRequestsBody"></tbody>
+      </table>
+      <div id="pendingEmpty" class="empty-state" style="display:none">No pending requests.</div>
+    </div>
+
+    <h3>Full History</h3>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>Requested By</th><th>Item</th><th>Qty</th><th>Status</th><th>Decided By</th><th>Date</th></tr></thead>
+        <tbody id="allRequestsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Users tab -->
+  <div id="tab-users" class="tab-panel">
+    <div class="toolbar">
+      <button class="btn" onclick="openUserModal()">+ Add User</button>
+    </div>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>Full Name</th><th>Username</th><th>Role</th><th></th></tr></thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Item modal -->
+<div class="modal-backdrop" id="itemModal">
+  <div class="modal">
+    <h2 id="itemModalTitle">Add Item</h2>
+    <form id="itemForm" onsubmit="saveItem(event)">
+      <input type="hidden" id="itemId">
+      <div class="form-row">
+        <label for="itemName">Name</label>
+        <input type="text" id="itemName" required>
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label for="itemCategory">Category</label>
+          <select id="itemCategory" required></select>
+        </div>
+        <div class="form-row">
+          <label for="itemLocation">Location</label>
+          <select id="itemLocation" required></select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label for="itemQuantity">Quantity</label>
+          <input type="number" id="itemQuantity" min="0" required>
+        </div>
+        <div class="form-row">
+          <label for="itemThreshold">Low stock threshold</label>
+          <input type="number" id="itemThreshold" min="0" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="itemDescription">Description</label>
+        <textarea id="itemDescription" rows="2"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('itemModal')">Cancel</button>
+        <button type="submit" class="btn">Save Item</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- User modal -->
+<div class="modal-backdrop" id="userModal">
+  <div class="modal">
+    <h2>Add User</h2>
+    <form id="userForm" onsubmit="saveUser(event)">
+      <div class="form-row">
+        <label for="userFullName">Full name</label>
+        <input type="text" id="userFullName" required>
+      </div>
+      <div class="form-row">
+        <label for="userUsername">Username</label>
+        <input type="text" id="userUsername" required>
+      </div>
+      <div class="form-row">
+        <label for="userPassword">Password</label>
+        <input type="text" id="userPassword" required>
+      </div>
+      <div class="form-row">
+        <label for="userRole">Role</label>
+        <select id="userRole">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('userModal')">Cancel</button>
+        <button type="submit" class="btn">Create User</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

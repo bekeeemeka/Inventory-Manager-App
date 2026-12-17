@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Inventory Manager — Sign In</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Campus Inventory Manager</h1>
+    <p class="subtitle">Track and request shared equipment and supplies.</p>
+
+    <div class="auth-tabs">
+      <button type="button" id="tabLoginBtn" class="active" onclick="showAuthTab('login')">Log In</button>
+      <button type="button" id="tabRegisterBtn" onclick="showAuthTab('register')">Register</button>
+    </div>
+
+    <div id="authAlert"></div>
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-row">
+        <label for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" required autocomplete="username">
+      </div>
+      <div class="form-row">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn" style="width:100%">Log In</button>
+    </form>
+
+    <form id="registerForm" onsubmit="handleRegister(event)" style="display:none">
+      <div class="form-row">
+        <label for="regFullName">Full name</label>
+        <input type="text" id="regFullName" required>
+      </div>
+      <div class="form-row">
+        <label for="regUsername">Username</label>
+        <input type="text" id="regUsername" required>
+      </div>
+      <div class="form-row">
+        <label for="regPassword">Password</label>
+        <input type="password" id="regPassword" required>
+      </div>
+      <button type="submit" class="btn" style="width:100%">Create Account</button>
+    </form>
+
+    <div class="hint-box">
+      Demo accounts — Admin: <strong>admin</strong> / <strong>admin123</strong> &nbsp;·&nbsp;
+      User: <strong>jane</strong> / <strong>user123</strong><br>
+      New accounts register as regular users. Admin rights are granted from the admin panel.
+    </div>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  seedDatabase();
+  const existing = getCurrentUser();
+  if (existing) {
+    window.location.href = existing.role === 'admin' ? 'admin.html' : 'dashboard.html';
+  }
+
+  function showAuthTab(tab) {
+    document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+    document.getElementById('tabLoginBtn').classList.toggle('active', tab === 'login');
+    document.getElementById('tabRegisterBtn').classList.toggle('active', tab === 'register');
+    document.getElementById('authAlert').innerHTML = '';
+  }
+
+  function showAlert(message, type) {
+    document.getElementById('authAlert').innerHTML = `<div class="alert ${type}">${message}</div>`;
+  }
+
+  function handleLogin(event) {
+    event.preventDefault();
+    const username = document.getElementById('loginUsername').value;
+    const password = document.getElementById('loginPassword').value;
+    const result = login(username, password);
+    if (!result.ok) {
+      showAlert(result.error, 'error');
+      return;
+    }
+    window.location.href = result.user.role === 'admin' ? 'admin.html' : 'dashboard.html';
+  }
+
+  function handleRegister(event) {
+    event.preventDefault();
+    const fullName = document.getElementById('regFullName').value;
+    const username = document.getElementById('regUsername').value;
+    const password = document.getElementById('regPassword').value;
+    const result = registerUser(username, password, fullName);
+    if (!result.ok) {
+      showAlert(result.error, 'error');
+      return;
+    }
+    window.location.href = 'dashboard.html';
+  }
+</script>
+</body>
+</html>

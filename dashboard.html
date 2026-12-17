@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Inventory Manager — Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Campus Inventory Manager <span>user dashboard</span></div>
+  <div class="user-info">
+    <span id="welcomeText"></span>
+    <button class="btn btn-secondary btn-sm" onclick="logout()">Log Out</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="page-header">
+    <div>
+      <h1>Browse Inventory</h1>
+      <p>Search available items and submit a checkout request.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" id="searchInput" placeholder="Search items..." style="max-width:240px" oninput="renderItems()">
+    <select id="categoryFilter" style="max-width:220px" onchange="renderItems()"></select>
+  </div>
+
+  <div id="itemGrid" class="item-grid"></div>
+
+  <div class="page-header" style="margin-top:36px">
+    <div>
+      <h1>My Requests</h1>
+      <p>Track the status of items you've requested, and return what you've borrowed.</p>
+    </div>
+  </div>
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Qty</th><th>Requested</th><th>Status</th><th>Decided By</th><th></th></tr>
+      </thead>
+      <tbody id="myRequestsBody"></tbody>
+    </table>
+    <div id="myRequestsEmpty" class="empty-state" style="display:none">You haven't requested any items yet.</div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="requestModal">
+  <div class="modal">
+    <h2>Request Item</h2>
+    <p class="text-muted mt-0" id="requestItemName"></p>
+    <form id="requestForm" onsubmit="submitRequest(event)">
+      <input type="hidden" id="requestItemId">
+      <div class="form-row">
+        <label for="requestQty">Quantity</label>
+        <input type="number" id="requestQty" min="1" value="1" required>
+      </div>
+      <div class="form-row">
+        <label for="requestNote">Note (optional)</label>
+        <textarea id="requestNote" rows="2" placeholder="What will you use this for?"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn">Submit Request</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

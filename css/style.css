@@ -75,9 +75,13 @@ a { color: var(--primary); }
 }
 
 .topbar .brand .brand-icon {
-  height: 34px;
+  height: 24px;
   width: auto;
   flex-shrink: 0;
+  padding: 6px 9px;
+  background: linear-gradient(160deg, #1e1b4b 0%, #312e81 100%);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
 }
 
 .topbar .brand span {
@@ -367,9 +371,13 @@ input:focus, select:focus, textarea:focus {
 }
 .auth-card .brand-icon-hero {
   display: block;
-  height: 48px;
+  height: 38px;
   width: auto;
-  margin: 0 auto 12px;
+  margin: 0 auto 14px;
+  padding: 10px 16px;
+  background: linear-gradient(160deg, #1e1b4b 0%, #312e81 100%);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
 }
 
 .auth-card .subtitle { text-align: center; color: var(--text-muted); font-size: 0.86rem; margin-bottom: 24px; }
